@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Webpage1</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: #fff;
+        }
+
+        .box {
+            width: 280px;
+            background: white;
+            padding: 15px;
+            border-radius: 2px;
+        }
+
+        /* Header with lines */
+        .box-header {
+            display: flex;
+            align-items: center;
+            text-align: center;
+            gap: 10px;
+            margin: 10px 0 20px;
+        }
+
+        .box-header h3 {
+            margin: 0;
+            font-size: 18px;
+            font-weight: bold;
+            color: #2e7d32;
+            white-space: nowrap;
+        }
+
+        .box-header .line {
+            flex: 1;
+            height: 1px;
+            background-color: #ccc;
+        }
+
+        /* Plan box */
+        .plan {
+            border: 2px solid #ccc;
+            border-radius: 4px;
+            padding: 12px;
+            margin-bottom: 12px;
+            transition: all 0.3s ease;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .plan.active {
+            border-color: #2e7d32;
+            background: #f6fff6;
+        }
+
+        .plan-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: bold;
+        }
+
+        .plan-header input {
+            margin-right: 8px;
+        }
+
+        .plan-header input[type="radio"] {
+            accent-color: #2e7d32;
+            cursor: pointer;
+        }
+
+
+        .discount {
+            font-size: 13px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .badge {
+            position: absolute;
+            top: -10px;
+            right: 10px;
+            background: orange;
+            color: white;
+            font-size: 11px;
+            padding: 2px 6px;
+            border-radius: 6px;
+        }
+
+        /* Options area */
+        .options {
+            display: none;
+            margin-top: 10px;
+        }
+
+        .plan.active .options {
+            display: block;
+        }
+
+        .option-header {
+            display: flex;
+            justify-content: flex-start;
+            gap: 50px;
+            font-size: 10px;
+            margin-bottom: 10px;
+            margin-left: 40px;
+        }
+
+        .option {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+
+        .option label {
+            width: 25px;
+            font-size: 10px;
+        }
+
+        select {
+            width: 25%;
+            padding: 3px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 12px;
+        }
+
+
+        /* Bottom */
+        .bottom-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 15px 0;
+            font-weight: bold;
+        }
+
+        .shipping {
+            color: #0d8e14;
+            font-size: 12px;
+        }
+
+        .total {
+            font-size: 12px;
+            color: #333;
+        }
+
+        .add-btn {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 6px;
+            background: #2e7d32;
+            color: white;
+            font-size: 12px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .footer {
+            display: flex;
+            font-size: 12px;
+            color: #666;
+            margin-top: 8px;
+            font-style: italic;
+            font-weight: bold;
+            justify-content: flex-end;
+        }
+
+        .pair {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .pair span {
+            font-size: 12px;
+        }
+
+        .radio-btn {
+            display: flex;
+        }
+
+        .most-discount {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .most-discount {
+            display: flex;
+            align-items: center;
+            margin-top: 5px;
+        }
+
+        .most-polular {
+            color: #2e7d32;
+            font-size: 12px;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="box">
+        <!-- Header -->
+        <div class="box-header">
+            <span class="line"></span>
+            <h3>Bundle & Save</h3>
+            <span class="line"></span>
+        </div>
+
+        <!-- 1 Pair -->
+        <div class="plan" data-price="195">
+            <div class="plan-header">
+                <div class="radio-btn">
+                    <input type="radio" name="bundle">
+                    <div class="pair">
+                        <span>1 Pair</span>
+                        <span>DKK 195.00</span>
+                    </div>
+                </div>
+                <div>
+                    <span class="discount">50% OFF</span>
+                </div>
+            </div>
+
+            <div class="options">
+                <div class="option-header">
+                    <span>Size</span>
+                    <span>Colour</span>
+                </div>
+                <div class="option">
+                    <label>#1</label>
+                    <select>
+                        <option>S</option>
+                        <option>M</option>
+                        <option>L</option>
+                    </select>
+                    <select>
+                        <option>Colour</option>
+                        <option>Blue</option>
+                        <option>Green</option>
+                    </select>
+                </div>
+                <div class="option">
+                    <label>#2</label>
+                    <select>
+                        <option>S</option>
+                        <option>M</option>
+                        <option>L</option>
+                    </select>
+                    <select>
+                        <option>Colour</option>
+                        <option>Blue</option>
+                        <option>Green</option>
+                    </select>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- 2 Pair -->
+        <div class="plan" data-price="345">
+            <div class="plan-header">
+                <div class="radio-btn">
+                    <input type="radio" name="bundle">
+                    <div class="pair">
+                        <span>2 Pair</span>
+                        <span>DKK 345.00</span>
+                    </div>
+                </div>
+                <span style="text-decoration: line-through;color: #c0bebe;font-size: 10px;margin-top: 15px;">DKK
+                    195.00</span>
+                <div class="most-discount">
+                    <span class="most-polular">Most Popular</span>
+                    <span class="discount">40% OFF</span>
+                </div>
+            </div>
+            <!-- <div class="badge">Most Popular</div> -->
+
+            <div class="options">
+                <div class="option-header">
+                    <span>Size</span>
+                    <span>Colour</span>
+                </div>
+                <div class="option">
+                    <label>#1</label>
+                    <select>
+                        <option>S</option>
+                        <option>M</option>
+                        <option>L</option>
+                    </select>
+                    <select>
+                        <option>Colour</option>
+                        <option>Blue</option>
+                        <option>Green</option>
+                    </select>
+                </div>
+                <div class="option">
+                    <label>#2</label>
+                    <select>
+                        <option>S</option>
+                        <option>M</option>
+                        <option>L</option>
+                    </select>
+                    <select>
+                        <option>Colour</option>
+                        <option>Blue</option>
+                        <option>Green</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3 Pair -->
+        <div class="plan" data-price="528">
+            <div class="plan-header">
+                <div class="radio-btn">
+                    <input type="radio" name="bundle">
+                    <div class="pair">
+                        <span>3 Pair</span>
+                        <span>DKK 528.00</span>
+                    </div>
+                </div>
+                <div>
+
+                    <span class="discount">60% OFF</span>
+                </div>
+            </div>
+
+            <div class="options">
+                <div class="option-header">
+                    <span>Size</span>
+                    <span>Colour</span>
+                </div>
+                <div class="option">
+                    <label>#1</label>
+                    <select>
+                        <option>S</option>
+                        <option>M</option>
+                        <option>L</option>
+                    </select>
+                    <select>
+                        <option>Colour</option>
+                        <option>Blue</option>
+                        <option>Green</option>
+                    </select>
+                </div>
+                <div class="option">
+                    <label>#2</label>
+                    <select>
+                        <option>S</option>
+                        <option>M</option>
+                        <option>L</option>
+                    </select>
+                    <select>
+                        <option>Colour</option>
+                        <option>Blue</option>
+                        <option>Green</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom -->
+        <div class="bottom-section">
+            <div class="shipping">Free 2 Day Shipping</div>
+            <div class="total">Total: DKK 0.00</div>
+        </div>
+        <button class="add-btn">+ Add to Cart</button>
+        <div class="footer">@ Powered by Pumper</div>
+    </div>
+
+    <script>
+        const plans = document.querySelectorAll('.plan');
+        const total = document.querySelector('.total');
+
+        plans.forEach(plan => {
+            plan.addEventListener('click', () => {
+                plans.forEach(p => {
+                    p.classList.remove('active');
+                    p.querySelector('input').checked = false;
+                });
+                plan.classList.add('active');
+                plan.querySelector('input').checked = true;
+                const price = plan.getAttribute('data-price');
+                total.textContent = `Total: DKK ${price}.00`;
+            });
+        });
+    </script>
+</body>
+
+</html>

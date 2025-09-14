@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Webpage2</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: #fff;
+        }
+
+        .box {
+            width: 280px;
+            background: white;
+            padding: 15px;
+            /* border-radius: 8px; */
+        }
+
+        /* Header with lines */
+        .box-header {
+            display: flex;
+            align-items: center;
+            text-align: center;
+            gap: 10px;
+            margin: 10px 0 20px;
+        }
+
+        .box-header h3 {
+            margin: 0;
+            font-size: 18px;
+            font-weight: bold;
+            color: rgb(251, 99, 99);
+            white-space: nowrap;
+        }
+
+        .box-header .line {
+            flex: 1;
+            height: 1px;
+            background-color: #ccc;
+        }
+
+        /* Plan box */
+        .plan {
+            border: 2px solid #ccc;
+            /* border-radius: 6px; */
+            padding: 12px;
+            margin-bottom: 12px;
+            transition: all 0.3s ease;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .plan.active {
+            /* border-color: red; */
+            border-color: rgb(251, 99, 99);
+            background: #fff8f8;
+        }
+
+        .plan-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: bold;
+        }
+
+        .plan-header input {
+            margin-right: 8px;
+        }
+
+        .plan-header input[type="radio"] {
+            accent-color: rgb(251, 99, 99);
+            cursor: pointer;
+            border: 2px solid white;
+            outline: none;
+        }
+
+        .discount {
+            font-size: 13px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .badge {
+            position: absolute;
+            top: -10px;
+            right: 10px;
+            background: orange;
+            color: white;
+            font-size: 11px;
+            padding: 2px 6px;
+            border-radius: 6px;
+        }
+
+        /* Options area */
+        .options {
+            display: none;
+            margin-top: 10px;
+        }
+
+        .plan.active .options {
+            display: block;
+        }
+
+        .option-header {
+            display: flex;
+            justify-content: flex-start;
+            gap: 50px;
+            font-size: 10px;
+            margin-bottom: 10px;
+            margin-left: 40px;
+        }
+
+        .option {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 8px;
+        }
+
+        .option label {
+            width: 25px;
+            font-size: 10px;
+        }
+
+        select {
+            width: 25%;
+            padding: 3px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 12px;
+        }
+
+
+        /* Bottom */
+        .bottom-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 15px 0;
+            font-weight: bold;
+        }
+
+        .shipping {
+            /* color: red; */
+            color: rgb(251, 99, 99);
+            font-size: 12px;
+        }
+
+        .total {
+            font-size: 12px;
+            color: #333;
+        }
+
+        .add-btn {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 4px;
+            /* background: red; */
+            background: rgb(251, 99, 99);
+            color: white;
+            font-size: 12px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .footer {
+            display: flex;
+            font-size: 12px;
+            color: #bfbbbb;
+            margin-top: 8px;
+            font-style: italic;
+            font-weight: bold;
+            justify-content: flex-end;
+        }
+
+        .pair {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .pair span {
+            font-size: 12px;
+        }
+
+        .pair .sub-span {
+            font-weight: normal;
+        }
+
+        .radio-btn {
+            display: flex;
+        }
+
+        .most-discount {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .most-discount {
+            display: flex;
+            align-items: center;
+            margin-top: 5px;
+        }
+
+        .most-polular {
+            color: #2e7d32;
+            font-size: 12px;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+
+        .price-pair {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .badge-popular {
+            position: absolute;
+            top: -5px;
+            right: 2px;
+            background: rgb(251, 99, 99);
+            color: rgb(240, 236, 236);
+            font-size: 11px;
+            font-weight: bold;
+            align-items: center;
+            padding: 2px 6px;
+            border-radius: 2px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="box">
+        <!-- Header -->
+        <div class="box-header">
+            <span class="line"></span>
+            <h3>YAY! It's BOGO</h3>
+            <span class="line"></span>
+        </div>
+
+        <!-- 1 Pair -->
+        <div class="plan" data-price="10">
+            <div class="plan-header">
+                <div class="radio-btn">
+                    <input type="radio" name="bundle">
+                    <div class="pair">
+                        <div style="display: flex;flex-direction: row; gap: 5px;">
+                            <span>1 Unit</span>
+                            <span
+                                style="background-color: rgb(251, 99, 99);color: rgb(234, 221, 221);padding: 0px 4px;font-weight: normal;">10%
+                                Off</span>
+                        </div>
+                        <span class="sub-span">Standard Price</span>
+                    </div>
+                </div>
+                <div class="price-pair">
+                    <span class="discount">$10.00 USD</span>
+                    <span style="color: #c0bebe;font-size: 10px;">$24.00 USD</span>
+                </div>
+            </div>
+
+            <div class="options">
+                <div class="option-header">
+                    <span>Size</span>
+                    <span>Colour</span>
+                </div>
+                <div class="option">
+                    <label>#1</label>
+                    <select>22
+                        <option>S</option>
+                        <option>M</option>
+                        <option>L</option>
+                    </select>
+                    <select>
+                        <option>Colour</option>
+                        <option>Blue</option>
+                        <option>Green</option>
+                    </select>
+                </div>
+                <div class="option">
+                    <label>#2</label>
+                    <select>
+                        <option>S</option>
+                        <option>M</option>
+                        <option>L</option>
+                    </select>
+                    <select>
+                        <option>Colour</option>
+                        <option>Blue</option>
+                        <option>Green</option>
+                    </select>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- 2 Pair -->
+        <div class="plan" data-price="18">
+            <span class="badge-popular">MOST POPULAR</span>
+            <div class="plan-header">
+                <div class="radio-btn">
+                    <input type="radio" name="bundle">
+                    <div class="pair">
+                        <div style="display: flex;flex-direction: row; gap: 5px;">
+                            <span>2 Unit</span>
+                            <span
+                                style="background-color: rgb(251, 99, 99);color: rgb(234, 221, 221);padding: 0px 4px;font-weight: normal;">20%
+                                Off</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="price-pair">
+                    <span class="discount">$18.00 USD</span>
+                    <span style="color: #c0bebe;font-size: 10px;">$24.00 USD</span>
+                </div>
+            </div>
+
+            <div class="options">
+                <div class="option-header">
+                    <span>Size</span>
+                    <span>Colour</span>
+                </div>
+                <div class="option">
+                    <label>#1</label>
+                    <select>
+                        <option>S</option>
+                        <option>M</option>
+                        <option>L</option>
+                    </select>
+                    <select>
+                        <option>Colour</option>
+                        <option>Blue</option>
+                        <option>Green</option>
+                    </select>
+                </div>
+                <div class="option">
+                    <label>#2</label>
+                    <select>
+                        <option>S</option>
+                        <option>M</option>
+                        <option>L</option>
+                    </select>
+                    <select>
+                        <option>Colour</option>
+                        <option>Blue</option>
+                        <option>Green</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3 Pair -->
+        <div class="plan" data-price="24">
+            <div class="plan-header">
+                <div class="radio-btn">
+                    <input type="radio" name="bundle">
+                    <div class="pair">
+                        <div style="display: flex;flex-direction: row; gap: 5px;">
+                            <span>3 Unit</span>
+                            <div style="transform: translateY(-10px);">
+                                <span
+                                    style="background-color: rgb(251, 99, 99);color: rgb(234, 221, 221);padding: 0px 4px;font-weight: normal;">30%
+                                    Off</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <div class="price-pair">
+                        <span class="discount">$24.00 USD</span>
+                        <span style="color: #c0bebe;font-size: 10px;text-decoration: line-through;">$24.00 USD</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="options">
+                <div class="option-header">
+                    <span>Size</span>
+                    <span>Colour</span>
+                </div>
+                <div class="option">
+                    <label>#1</label>
+                    <select>
+                        <option>S</option>
+                        <option>M</option>
+                        <option>L</option>
+                    </select>
+                    <select>
+                        <option>Colour</option>
+                        <option>Blue</option>
+                        <option>Green</option>
+                    </select>
+                </div>
+                <div class="option">
+                    <label>#2</label>
+                    <select>
+                        <option>S</option>
+                        <option>M</option>
+                        <option>L</option>
+                    </select>
+                    <select>
+                        <option>Colour</option>
+                        <option>Blue</option>
+                        <option>Green</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom -->
+        <div class="bottom-section">
+            <div class="shipping">Free Delivery</div>
+            <div class="total">Total: $0.00 USD</div>
+        </div>
+        <button class="add-btn">+ Add to Cart</button>
+        <div class="footer">@ Powered by Pumper</div>
+    </div>
+
+    <script>
+        const plans = document.querySelectorAll('.plan');
+        const total = document.querySelector('.total');
+
+        plans.forEach(plan => {
+            plan.addEventListener('click', () => {
+                plans.forEach(p => {
+                    p.classList.remove('active');
+                    p.querySelector('input').checked = false;
+                });
+                plan.classList.add('active');
+                plan.querySelector('input').checked = true;
+                const price = plan.getAttribute('data-price');
+                total.textContent = `Total: $${price}.00 USD`;
+            });
+        });
+    </script>
+</body>
+
+</html>
